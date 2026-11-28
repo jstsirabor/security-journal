@@ -1,6 +1,5 @@
 import json
 # The Extraction
-
 sql_events = []
 
 with open("sql_errors.log", "r") as log:
@@ -14,7 +13,6 @@ with open("sql_errors.log", "r") as log:
         track_dict = {"ip" : ip_address, "payload": payload, "status": status}
         sql_events.append(track_dict)
         print(sql_events)
-
 # The Analysis
 attacker_counts = {}
 
@@ -22,7 +20,6 @@ for event in sql_events:
     if event["status"] == "500":
         ip = event["ip"]
         attacker_counts[ip] = attacker_counts.get(ip, 0) + 1
-
 # The Export
 
 report = {

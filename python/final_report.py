@@ -1,3 +1,45 @@
+"""
+The Scenario:
+You are an Incident Responder. You have a messy SSH log file (final_auth.log). You need to extract the data, analyze the threats, and generate a final JSON report for your boss.
+
+The Mission:
+Write a Python script (final_report.py) that does this in three distinct phases:
+
+Phase 1: The Extraction (File I/O)
+
+Read final_auth.log.
+
+Loop through the file line-by-line.
+
+Split the line into words.
+
+Use enumerate() to find the word "from" (the next word is the IP) and "for" (the next word is the User).
+
+Determine the status by checking if "Failed" in line:.
+
+Store each event as a dictionary {"ip": ip, "user": user, "status": status} inside a list called events.
+
+Phase 2: The Analysis (Dictionaries & Logic)
+
+Create an empty dictionary attacker_counts = {}.
+
+Loop through events.
+
+If the event's status is "Failed", extract the "ip" and use the dictionary counter idiom (.get(ip, 0) + 1) to tally the attacks.
+
+Phase 3: The Export (JSON)
+
+Create a final dictionary called report:
+
+python
+report = {
+    "total_events": len(events),
+    "unique_attackers": len(attacker_counts),
+    "attacker_details": attacker_counts
+}
+Use json.dump() to write report to final_report.json with indent=4.
+"""
+
 import json
 
 events = []
