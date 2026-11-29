@@ -39,13 +39,85 @@ Attacker detected: 203.0.113.5
 Attacker detected: 203.0.113.5
 Total hidden file hits: 2
 ```
+---
+
+```
+darkhand@darkhand:~/Documents/Tech/Emperor's_Second_Brain/security-journal/python$ find audit_test -type f -perm -002 > world_writable.txt
+---------------------------------------------------------
+total = 0
+with open("world_writable.txt", "r") as txts:
+    for txt in txts:
+        txt = txt.strip()
+        print(f"WARNING: World-writable file found: {txt}")
+        total += 1
+    print(f"Audit complete. Found {total} vulnerable files")
+---------------------------------------------------------------
+darkhand@darkhand:~/Documents/Tech/Emperor's_Second_Brain/security-journal/python$ /usr/bin/python3 "/home/darkhand/Documents/Tech/Emperor's_Second_Brain/security-journal/python/audit.py"
+WARNING: World-writable file found: audit_test/file1.txt
+Audit complete. Found 1 vulnerable files
+```
+- `if line[1].startswith(tuple(["/usr/bin", "/usr/sbin"]))`: Most beginners would write `if line[1].startswith("/usr/bin") or line[1].startswith("/usr/sbin"):`. By converting the list to a `tuple`, you can pass multiple prefixes directly to `.startswith()`. That is a high-level, professional Python move.
+```
+suspicious_commands = []
+
+with open("root_processes.txt", "r") as process:
+    for line in process:
+        line = line.split()
+        
+        if not line:
+            continue
+
+        if line[1].startswith(tuple(["/usr/bin", "/usr/sbin"])):
+            continue
+            
+        suspicious_commands.append(line[1])
+
+print("Suspicious root commands found:")
+print(suspicious_commands)
+```
 ### What broke
 -
 
 ### What I learned
 - Use bash for the heavy lifting of filtering raw textand python for the complex logic and reporting.
 - In the real world, you wouldn't write a massive Python script to parse a 5GB log file (it would be too slow). You would use a fast Bash pipeline to extract the raw IPs into a text file, and then use Python to analyze that smaller file.
-- 
+-  Why can't you just use `777`? Why did I give you the weird `-002`?
+	- #### The Permission Math
+		- **Owner** (first digit)
+		- **Group** (second digit)  
+		- **Others** (third digit)  
+	`7` = Read (4) + Write (2) + Execute (1) = `rwx`  
+	`6` = Read (4) + Write (2) = `rw-`  
+	`4` = Read (4) = `r--`
+	Why `find -perm 777` is dangerous (It misses things)
+		If you use `find -perm 777`, you are telling Linux: _"Only show me files that are EXACTLY Read, Write, and Execute for Owner, Group, AND Others."_
+		But what if an attacker changes a file's permissions to **`666`** (`rw-rw-rw-`)?
+		- It is still **world-writable** (anyone can edit it).  
+		- But it is _not_ executable.
+		- Therefore, `find -perm 777` will **skip it completely**.
+	What if a file is **`646`** (`rw-r--rw-`)?
+		- Owner can read/write. Group can read. Others can read/write.
+		- It is still **world-writable**.
+		- But it is _not_ 777, so `find -perm 777` misses it.
+	Why `find -perm -002` is the Top 1% way
+		The `-002` is a **mask**. It means "At least these bits must be set."
+		- `0` = We don't care about the Owner.
+		- `0` = We don't care about the Group.
+		- `2` = We **ONLY** care that the "Write" bit is set for Others.
+		By running `find -perm -002`, you are telling Linux: _"I don't care if it's 777, 666, 646, or 702. If the 'Others' write bit is turned on, I want to see it."_
+	**The Security Lesson:**  
+		When you are hunting for vulnerabilities, you don't care about the _exact_ permission. You care about the _presence_ of a dangerous permission. `777` is just one flavor of dangerous. `-002` catches all of them.
+	- **The Risk:** If "Others" has write access (`2`), **any low-level user or compromised account on the machine can alter that file**. If it's a system script or configuration file, an attacker can inject malicious code into it and take over the system.
+	- **Why the `-` (dash) matters:** Putting a `-` in front of `002` tells Linux _"at least this bit must be turned on."_ Because `7` (`4+2+1`), `6` (`4+2`), and `3` (`2+1`) all contain the number `2`, `-002` automatically catches all of them.
+
+| Command    | Who It Checks          | What It Finds                              | Security Verdict                                                                                                                                                      |
+| ---------- | ---------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`-200`** | **Owner** (1st digit)  | Files the **owner** can edit.              | **Useless for hunting:** Almost every file on Linux is writable by its own creator/owner (`644`, `755`, `600`). This will return nearly every file on the computer.   |
+| **`-020`** | **Group** (2nd digit)  | Files the **assigned group** can edit.     | **Situational:** Only dangerous if _you_ happen to belong to that specific group (e.g., `developers` or `docker`). Otherwise, regular attackers aren't in that group. |
+| **`-002`** | **Others** (3rd digit) | Files **everyone** on the system can edit. | **Critical vulnerability:** "Others" includes _every_ user on the machine—even low-level guest accounts or compromised web services.                                  |
+
+---
+
 
 ### Commands/code worth remembering
 ```code
