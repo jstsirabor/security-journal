@@ -16,7 +16,29 @@ for key, value in ip_counts.items():
 
 print(f"The top attacker is {top_ip} with {max_count} failed attempts.")
 ```
+- I can use grep `'\.env' apache.log` to extract lines containing .env however if i want to extract more than one value from lines, I have to use `grep -E "\.env||\.git" apache.log` 
+```
+darkhand@darkhand:~/Documents/Tech/Emperor's_Second_Brain/security-journal/python$ grep -E "\.env|\.git" apache.log | awk '{print $1}' > hidden_file_ips.txt
+-----------------------------------------------
+ip_count = {}
+count = 0
 
+with open("hidden_file_ips.txt", "r") as hidden_ips:
+    for ip in hidden_ips:
+        ip = ip.strip()
+        print(f"Attacker detected: {ip}")
+
+        ip_count[ip] = ip_count.get(ip, 0) + 1
+
+    for ip, value in ip_count.items():
+        count = count + value
+print(f"Total hidden file hits: {count}")
+------------------------------------------------------
+darkhand@darkhand:~/Documents/Tech/Emperor's_Second_Brain/security-journal/python$ /usr/bin/python3 "/home/darkhand/Documents/Tech/Emperor's_Second_Brain/security-journal/python/analyze_hidden.py"
+Attacker detected: 203.0.113.5
+Attacker detected: 203.0.113.5
+Total hidden file hits: 2
+```
 ### What broke
 -
 

@@ -1,0 +1,5 @@
+10.0.0.5 - - "GET /index.html" 200
+203.0.113.5 - - "GET /.env" 403
+203.0.113.5 - - "GET /.git/config" 404
+198.51.100.10 - - "GET /images/logo.png" 200
+203.0.113.5 - - "GET /admin.php" 404
