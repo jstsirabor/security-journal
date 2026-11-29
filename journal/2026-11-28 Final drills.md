@@ -5,7 +5,7 @@
 - to get the key values of dictionary named ip_counts while looping, we can use the ip_counts.values()
 - to get the key and values of dictionary named ip_counts while looping, we can use the ip_counts.items(): for key, value in ip_counts.items()
 - `grep "Failed" access.log | awk '{for(i=1;i<=NF;i++) if($i=="from") print $(i+1)}' > failed_ips.txt`
-```
+```python
 top_ip = ""
 max_count = 0
 
@@ -17,7 +17,7 @@ for key, value in ip_counts.items():
 print(f"The top attacker is {top_ip} with {max_count} failed attempts.")
 ```
 - I can use grep `'\.env' apache.log` to extract lines containing .env however if i want to extract more than one value from lines, I have to use `grep -E "\.env||\.git" apache.log` 
-```
+```python
 darkhand@darkhand:~/Documents/Tech/Emperor's_Second_Brain/security-journal/python$ grep -E "\.env|\.git" apache.log | awk '{print $1}' > hidden_file_ips.txt
 -----------------------------------------------
 ip_count = {}
@@ -41,7 +41,7 @@ Total hidden file hits: 2
 ```
 ---
 
-```
+```python
 darkhand@darkhand:~/Documents/Tech/Emperor's_Second_Brain/security-journal/python$ find audit_test -type f -perm -002 > world_writable.txt
 ---------------------------------------------------------
 total = 0
@@ -57,7 +57,7 @@ WARNING: World-writable file found: audit_test/file1.txt
 Audit complete. Found 1 vulnerable files
 ```
 - `if line[1].startswith(tuple(["/usr/bin", "/usr/sbin"]))`: Most beginners would write `if line[1].startswith("/usr/bin") or line[1].startswith("/usr/sbin"):`. By converting the list to a `tuple`, you can pass multiple prefixes directly to `.startswith()`. That is a high-level, professional Python move.
-```
+```python
 suspicious_commands = []
 
 with open("root_processes.txt", "r") as process:
@@ -75,6 +75,75 @@ with open("root_processes.txt", "r") as process:
 print("Suspicious root commands found:")
 print(suspicious_commands)
 ```
+
+---
+```python
+"""
+The Scenario:
+You suspect a server is infected with malware. You have a list of known malicious file hashes, and a list of all file hashes on the server. You need to find the overlap.
+
+Phase 1: Bash
+
+Create two files in your terminal:
+
+bash
+cat > known_hashes.txt << 'EOF'
+abc123
+def456
+EOF
+
+cat > server_hashes.txt << 'EOF'
+111aaa
+abc123
+222bbb
+def456
+333ccc
+EOF
+Phase 2: Python
+Write a script called hash_checker.py.
+
+Open known_hashes.txt and read all lines into a list called malicious_hashes. Strip the newlines.
+
+Create an empty list called infected_files = [].
+
+Open server_hashes.txt and loop through each line.
+
+Strip the newline from the line.
+
+Check if the line is in malicious_hashes (using the in operator).
+
+If it is, append it to infected_files.
+
+Print exactly: "Infected files found: [infected_files]"
+"""
+
+hashes = []
+infected_files = []
+
+with open("known_hashes.txt", "r") as malicious_hashes:
+    for hash in malicious_hashes:
+        hash = hash.strip('\n')
+        hashes.append(hash)
+
+with open("server_hashes.txt", "r") as server_hashes:
+    for hash in server_hashes:
+        hash = hash.strip('\n')
+        if hash in hashes:
+            infected_files.append(hash)
+
+print(f"Infected files found: {infected_files}")
+---------------------------------------------
+darkhand@darkhand:~/Documents/Tech/Emperor's_Second_Brain/security-journal/python$ /usr/bin/python3 "/home/darkhand/Documents/Tech/Emperor's_Second_Brain/security-journal/python/hash_checker.py"
+Infected files found: ['abc123', 'def456']
+```
+- **The Problem (Big O Notation):**  
+	When you write `if hash in hashes:` and `hashes` is a **List**, Python has to check the first item, then the second, then the third... all the way down. If you have 50,000 hashes, it does 50,000 checks. This is called **O(N)** time complexity (slow).
+		**The Fix (Sets):**  
+		In Python, a **Set** is like a list, but it is unordered and cannot have duplicates. The magic of a Set is that lookups are **O(1)** (instant). It uses a hash table under the hood.
+		If you change your list to a set: `hashes = set()`, you can check `if hash in hashes:` in **one single step**, regardless of whether there are 10 hashes or 10 million hashes.
+	For massive lookups, always use a set(), not a list[]
+- 
+
 ### What broke
 -
 
