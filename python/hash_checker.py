@@ -52,3 +52,23 @@ with open("server_hashes.txt", "r") as server_hashes:
             infected_files.append(hash)
 
 print(f"Infected files found: {infected_files}")
+
+"""
+# Change [] to set(). For massive lookups, always use a set(), not a list[].
+
+
+hashes = set()
+infected_files = []
+
+with open("known_hashes.txt", "r") as malicious_hashes:
+    for hash in malicious_hashes:
+        hashes.add(hash.strip()) # Sets use .add() instead of .append()
+
+with open("server_hashes.txt", "r") as server_hashes:
+    for hash in server_hashes:
+        hash = hash.strip()
+        if hash in hashes:
+            infected_files.append(hash)
+
+print(f"Infected files found: {infected_files}")
+"""

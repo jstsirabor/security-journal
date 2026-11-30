@@ -1,0 +1,6 @@
+192.168.1.5 - - [10/Nov/2026] "GET /index.html HTTP/1.1" 200
+203.0.113.5 - - [10/Nov/2026] "GET /admin.php HTTP/1.1" 404
+198.51.100.10 - - [10/Nov/2026] "POST /login.php HTTP/1.1" 500
+203.0.113.5 - - [10/Nov/2026] "GET /backup.sql HTTP/1.1" 404
+10.0.0.15 - - [10/Nov/2026] "GET /images/logo.png HTTP/1.1" 200
+203.0.113.5 - - [10/Nov/2026] "POST /admin.php HTTP/1.1" 500

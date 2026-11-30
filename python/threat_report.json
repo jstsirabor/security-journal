@@ -1,0 +1,16 @@
+{
+    "203.0.113.5": {
+        "total_hits": 4,
+        "attack_types": [
+            "Generic Error",
+            "Secrets Discovery",
+            "SQL Injection"
+        ]
+    },
+    "198.51.100.10": {
+        "total_hits": 1,
+        "attack_types": [
+            "Generic Error"
+        ]
+    }
+}

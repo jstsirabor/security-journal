@@ -44,3 +44,16 @@ with open("hidden_file_ips.txt", "r") as hidden_ips:
     for ip, value in ip_count.items():
         count = count + value
 print(f"Total hidden file hits: {count}")
+
+"""
+count = 0
+
+with open("hidden_file_ips.txt", "r") as hidden_ips:
+    for ip in hidden_ips:
+        ip = ip.strip()
+        print(f"Attacker detected: {ip}")
+        count += 1
+
+print(f"Total hidden file hits: {count}")
+
+"""

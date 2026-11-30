@@ -142,8 +142,85 @@ Infected files found: ['abc123', 'def456']
 		In Python, a **Set** is like a list, but it is unordered and cannot have duplicates. The magic of a Set is that lookups are **O(1)** (instant). It uses a hash table under the hood.
 		If you change your list to a set: `hashes = set()`, you can check `if hash in hashes:` in **one single step**, regardless of whether there are 10 hashes or 10 million hashes.
 	For massive lookups, always use a set(), not a list[]
-- 
+---
 
+```python
+error_dict = {}
+
+with open("error_counts.txt", "r") as error_counts:
+    for error in error_counts:
+        error = error.strip()
+        error = error.split(":")
+
+        error_dict[error[0]] = int(error[1])
+print(error_dict)
+
+# The Top 1% way to find the max value in a dictionary
+worst_file = max(error_dict, key=error_dict.get)
+print(f"The file with the most errors is: {worst_file} ({error_dict[worst_file]} errors)")
+--------------------------------------
+ournal/python$ /usr/bin/python3 "/home/darkhand/Documents/Tech/Emperor's_Second_Brain/security-journal/python/error_summary.py"
+{'log_test/app1.log': 1, 'log_test/app2.log': 0, 'log_test/app3.log': 2}
+The file with the most errors is: log_test/app3.log (2 errors)
+```
+
+---
+```python
+import json
+
+incidents = []
+
+# PHASE 1 & 2: Read and Parse
+with open("filtered_attacks.txt", "r") as attacks:
+    for line in attacks:
+        line = line.strip()
+        if not line:
+            continue
+            
+        # Extract IP and Status by splitting on spaces
+        words = line.split()
+        ip_address = words[2]
+        status_code = words[-1]
+        
+        # Extract Payload by splitting on quotes
+        quote_parts = line.split('"')
+        payload = quote_parts[1]
+        
+        # PHASE 3: Categorize
+        if "UNION" in payload or "SELECT" in payload:
+            attack_type = "SQL Injection"
+        elif ".env" in payload or ".git" in payload:
+            attack_type = "Secrets Discovery"
+        else:
+            attack_type = "Generic Error"
+            
+        # Create the event and add to list
+        event = {"ip": ip_address, "status": status_code, "attack_type": attack_type}
+        incidents.append(event)
+
+# PHASE 4: Threat Intelligence
+attacker_profiles = {}
+
+for incident in incidents:
+    ip = incident["ip"]
+    attack = incident["attack_type"]
+    
+    # If we haven't seen this IP yet, create its profile
+    if ip not in attacker_profiles:
+        attacker_profiles[ip] = {"total_hits": 0, "attack_types": []}
+        
+    # Increment hits
+    attacker_profiles[ip]["total_hits"] += 1
+    
+    # Add attack type to list (only if it's not already there to avoid duplicates)
+    if attack not in attacker_profiles[ip]["attack_types"]:
+        attacker_profiles[ip]["attack_types"].append(attack)
+
+# PHASE 5: JSON Export
+with open("threat_report.json", "w") as file:
+    json.dump(attacker_profiles, file, indent=4)
+    print("Threat report generated successfully!")
+```
 ### What broke
 -
 
@@ -187,6 +264,24 @@ Infected files found: ['abc123', 'def456']
 
 ---
 
+- `max(error_dict, key=error_dict.get)` is great, but it fails on an empty dictionary. Guard that case first.
+- `grep -c` prints `0` for an existing file with no matches, but its exit status is still non-zero when there are no matches. Output and exit status are different signals.
+- `find -perm -002` correctly finds items with the “others write” bit set. Still, world-writable is a finding to investigate, not automatic malware; `/tmp` is intentionally world-writable with the sticky bit.
+- `/usr/bin` and `/usr/sbin` paths are normal. A root process outside them is a lead, not proof of compromise. Compare against a known baseline and context.
+- A known-malware hash match is strong evidence, but normalize hash format and confirm the source/quality of the threat feed.
+- For real filenames, avoid plain `find | xargs`: use `find ... -print0 | xargs -0 ...` or `find ... -exec ... {} +`. Filenames can contain spaces, newlines, and colons.
+- In a controlled output format, `rsplit(":", 1)` is safer than `split(":")` for separating a filename from a final numeric count.
+- Never “destroy” a file merely because it contains errors or looks suspicious. Preserve evidence, validate the finding, then follow an authorized containment/remediation process.
+```
+bash
+
+grep -E "500|404" hacker_access.log > filtered_attacks.txt
+
+- `grep -E`: The `-E` flag allows us to use Extended Regular Expressions.
+- `"500|404"`: The `|` means "OR". So this means "find lines with 500 OR 404".
+- `hacker_access.log`: The input file.
+- `> filtered_attacks.txt`: Redirects the output into a new file. Now, Python only has to process the 5 lines we care about, instead of the whole file.
+```
 
 ### Commands/code worth remembering
 ```code

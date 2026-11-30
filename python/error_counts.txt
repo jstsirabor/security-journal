@@ -1,0 +1,3 @@
+log_test/app1.log:1
+log_test/app2.log:0
+log_test/app3.log:2
