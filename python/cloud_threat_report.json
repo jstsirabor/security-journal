@@ -1,0 +1,13 @@
+{
+    "report_type": "CloudTrail Threat Hunt",
+    "threat_actors": [
+        {
+            "ip": "203.0.113.5",
+            "failed_count": 3,
+            "targeted_events": [
+                "DeleteBucket",
+                "CreateUser"
+            ]
+        }
+    ]
+}

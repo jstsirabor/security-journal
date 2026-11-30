@@ -1,0 +1,26 @@
+{
+    "attackers": {
+        "203.0.113.5": {
+            "total_requests": 3,
+            "error_count": 3
+        },
+        "198.51.100.10": {
+            "total_requests": 1,
+            "error_count": 1
+        }
+    },
+    "targeted_paths": {
+        "/admin.php": {
+            "total_requests": 2,
+            "error_count": 2
+        },
+        "/login.php": {
+            "total_requests": 1,
+            "error_count": 1
+        },
+        "/backup.sql": {
+            "total_requests": 1,
+            "error_count": 1
+        }
+    }
+}

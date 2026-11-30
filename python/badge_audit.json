@@ -1,0 +1,13 @@
+{
+    "status": "AUDIT_COMPLETE",
+    "flagged_employees": [
+        {
+            "employee_id": "101",
+            "swipe_count": 3,
+            "visited_doors": [
+                "Main Entrance",
+                "Server Room"
+            ]
+        }
+    ]
+}

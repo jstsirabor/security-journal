@@ -1,0 +1,6 @@
+2026-11-20T10:00:00Z 198.51.100.10 AssumeRole user=admin status=Success
+2026-11-20T10:05:00Z 203.0.113.5 DeleteBucket user=attacker status=Failed
+2026-11-20T10:10:00Z 203.0.113.5 DeleteBucket user=attacker status=Failed
+2026-11-20T10:15:00Z 198.51.100.10 AssumeRole user=admin status=Success
+2026-11-20T10:20:00Z 203.0.113.5 CreateUser user=attacker status=Failed
+2026-11-20T10:25:00Z 10.0.0.15 ListBuckets user=guest status=Success

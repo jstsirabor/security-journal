@@ -66,25 +66,25 @@ Export the attacker_profiles dictionary to a file called threat_report.json with
 
 """
 
-import json
+import json # We import the json library to save the report at the end.
 
-incidents = []
+incidents = [] # We create an empty list called incidents. We will fill this with dictionaries.
 
 # PHASE 1 & 2: Read and Parse
-with open("filtered_attacks.txt", "r") as attacks:
-    for line in attacks:
-        line = line.strip()
-        if not line:
+with open("filtered_attacks.txt", "r") as attacks: # Opens the file safely (and closes it automatically).
+    for line in attacks: # Loops through the file one line at a time.
+        line = line.strip() # Removes the hidden \n (newline) at the end of every line.
+        if not line:    # A defensive check. If the line is blank/empty, it evaluates to False. not line becomes True, so we continue (skip to the next line). This prevents the script from crashing later.
             continue
             
         # Extract IP and Status by splitting on spaces
-        words = line.split()
-        ip_address = words[2]
-        status_code = words[-1]
+        words = line.split() # Chops the line into a list based on spaces.
+        ip_address = words[2] # Grabs the 3rd item (Index 2). In the log 2026-11-01 10:00:01 203.0.113.5 ..., the IP is always the 3rd item.
+        status_code = words[-1] # Grabs the very last item in the list (the status code).
         
         # Extract Payload by splitting on quotes
-        quote_parts = line.split('"')
-        payload = quote_parts[1]
+        quote_parts = line.split('"') # We can't use words (split by space) to get the payload, because the payload has spaces in it (e.g., "GET /login.php?user=admin' OR '1'='1"). line.split('"'): Instead, we split the line by the double quotes. The output is a list like [ '2026-11-01... ', 'GET /login.php...', ' 500' ].
+        payload = quote_parts[1] # Grabs the second item (Index 1), which is exactly what was inside the quotes. This is brilliant string manipulation.
         
         # PHASE 3: Categorize
         if "UNION" in payload or "SELECT" in payload:
@@ -96,7 +96,7 @@ with open("filtered_attacks.txt", "r") as attacks:
             
         # Create the event and add to list
         event = {"ip": ip_address, "status": status_code, "attack_type": attack_type}
-        incidents.append(event)
+        incidents.append(event) # Notice this is indented to be inside the for line in attacks: loop. If it were outside, we would only save the very last line.
 
 # PHASE 4: Threat Intelligence
 attacker_profiles = {}
