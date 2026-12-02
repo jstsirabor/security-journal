@@ -1,0 +1,26 @@
+{
+    "events": 10,
+    "report": "Authentication Threat Report",
+    "threats": [
+        {
+            "total_events": 5,
+            "failed_attempts": 5,
+            "ip": "203.0.113.9",
+            "targeted_users": [
+                "root",
+                "admin",
+                "FailedUser"
+            ]
+        },
+        {
+            "total_events": 3,
+            "failed_attempts": 3,
+            "ip": "198.51.100.5",
+            "targeted_users": [
+                "admin",
+                "oracle",
+                "postgres"
+            ]
+        }
+    ]
+}
