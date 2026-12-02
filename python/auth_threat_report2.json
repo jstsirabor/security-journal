@@ -1,0 +1,27 @@
+{
+    "report": "Authentication Report for failed Ips",
+    "data": [
+        {
+            "username": [
+                "root",
+                "admin",
+                "FailedUser"
+            ],
+            "ip_address": "203.0.113.9",
+            "count": 5,
+            "Accepted": 0,
+            "Failed": 5
+        },
+        {
+            "username": [
+                "admin",
+                "oracle",
+                "postgres"
+            ],
+            "ip_address": "198.51.100.5",
+            "count": 3,
+            "Accepted": 0,
+            "Failed": 3
+        }
+    ]
+}
