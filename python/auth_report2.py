@@ -1,4 +1,54 @@
+"""
+Drill 23: The Final Validation (The 45-Minute Gate)
+The Rules:
 
+Time limit: 45 minutes.
+
+No notes, no ChatGPT, no Claude, no hints from me.
+
+Goal: Prove you can write defensive loops.
+
+Step 1: Create the fresh log file (auth_test2.log)
+
+text
+Jan 12 08:15:03 server sshd: Failed password for root from 203.0.113.9 port 22
+Jan 12 08:15:04 server sshd: Failed password for admin from 203.0.113.9 port 22
+
+Jan 12 08:15:06 server sshd: Accepted password for justus from 10.0.0.15 port 22
+Jan 12 08:15:08 server sshd: Invalid user admin from 198.51.100.5 port 22
+Jan 12 08:15:09 server sshd: Failed password for FailedUser from 203.0.113.9 port 22
+Jan 12 08:15:10 server sshd: Failed password for oracle from 198.51.100.5 port 22
+Jan 12 08:15:11 server sshd: Accepted password for guest from 10.0.0.20 port 22
+Jan 12 08:15:12 server sshd: Failed password for admin from 203.0.113.9 port 22
+Jan 12 08:15:13 server sshd: Failed password for postgres from 198.51.100.5 port 22
+Jan 12 08:15:14 server sshd: Failed password for root from 203.0.113.9 port 22
+Step 2: Write auth_report2.py
+Your script must do the following:
+
+Read the file.
+
+Ignore blank lines (use if not line: continue).
+
+Reset ip_address and username to "" inside the loop on every iteration.
+
+Extract the IP and User. (Hint: Use the safe enumerate logic to check that "from" is not at the start or end of the list).
+
+Classify status as "Accepted", "Failed", or "Invalid". (Hint: Check the words list, not the raw line string).
+
+Build the events list.
+
+Print the events list so I can see it.
+
+Build the stats dictionary.
+
+Filter for IPs with 3 or more failures.
+
+Output the final JSON to auth_threat_report2.json with indent=4.
+
+Step 3: The Hand Count
+Before you run the code, tell me what the expected output should be based on your manual reading of the log. (e.g., "IP X should have Y failures, and the total events should be Z").
+
+"""
 import json
 
 
@@ -65,7 +115,6 @@ print(stat)
 
 json_data_list = []
 for ip_address, data in stat.items():
-    print("username:", data["username"])
     if data["Failed"] >= 3:
         json_data = {
             "username": data["username"],

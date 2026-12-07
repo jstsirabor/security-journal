@@ -1,0 +1,8 @@
+Jan 10 10:00:01 sshd[1]: Failed password for admin from 192.168.1.50 port 22
+Jan 10 10:00:02 sshd[2]: Failed password for root from 203.0.113.5 port 22
+Jan 10 10:00:03 sshd[3]: Accepted password for guest from 10.0.0.15 port 22
+Jan 10 10:00:04 sshd[4]: Failed password for admin from 203.0.113.5 port 22
+Jan 10 10:00:05 sshd[5]: Failed password for oracle from 198.51.100.10 port 22
+Jan 10 10:00:06 sshd[6]: Failed password for root from 203.0.113.5 port 22
+Jan 10 10:00:07 sshd[7]: Failed password for test from 198.51.100.10 port 22
+Jan 10 10:00:08 sshd[8]: Failed password for admin from 203.0.113.5 port 22

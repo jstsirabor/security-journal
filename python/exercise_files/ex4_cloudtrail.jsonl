@@ -1,0 +1,23 @@
+{"eventTime": "2026-01-12T08:00:01Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "Root"}, "sourceIPAddress": "203.0.113.9", "responseElements": {"ConsoleLogin": "Success"}}
+{"eventTime": "2026-01-12T08:01:10Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "198.51.100.5", "responseElements": {"ConsoleLogin": "Failure"}}
+{"eventTime": "2026-01-12T08:01:20Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "198.51.100.5", "responseElements": {"ConsoleLogin": "Failure"}}
+{"eventTime": "2026-01-12T08:01:30Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "198.51.100.5", "responseElements": {"ConsoleLogin": "Failure"}}
+{"eventTime": "2026-01-12T08:01:40Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "IAMUser", "userName": "bob"}, "sourceIPAddress": "198.51.100.5", "responseElements": {"ConsoleLogin": "Failure"}}
+{"eventTime": "2026-01-12T08:01:50Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "IAMUser", "userName": "bob"}, "sourceIPAddress": "198.51.100.5", "responseElements": {"ConsoleLogin": "Failure"}}
+{"eventTime": "2026-01-12T08:02:00Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "IAMUser", "userName": "bob"}, "sourceIPAddress": "192.0.2.77", "responseElements": {"ConsoleLogin": "Failure"}}
+{"eventTime": "2026-01-12T08:02:10Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "IAMUser", "userName": "bob"}, "sourceIPAddress": "192.0.2.77", "responseElements": {"ConsoleLogin": "Failure"}}
+{"eventTime": "2026-01-12T08:02:20Z", "eventName": "ConsoleLogin", "userIdentity": {"type": "IAMUser", "userName": "bob"}, "sourceIPAddress": "192.0.2.77", "responseElements": {"ConsoleLogin": "Success"}}
+{"eventTime": "2026-01-12T08:03:00Z", "eventName": "ConsoleLogin", "sourceIPAddress": "203.0.113.77", "responseElements": null}
+{"eventTime": "2026-01-12T08:03:10Z", "eventName": "ConsoleLogin", "sourceIPAddress": "203.0.113.77"}
+{"eventTime": "2026-01-12T08:03:20Z", "eventName": "ConsoleLogin", "sourceIPAddress": "203.0.113.77", "responseElements": {"ConsoleLogin": "Failure"}}
+
+{"eventTime": "2026-01-12T08:04
+not json at all
+{"eventTime": "2026-01-12T08:05:00Z", "eventName": "ListBuckets", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "192.0.2.10"}
+{"eventTime": "2026-01-12T08:05:30Z", "eventName": "CreateAccessKey", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "203.0.113.9"}
+{"eventTime": "2026-01-12T08:06:00Z", "eventName": "AttachUserPolicy", "userIdentity": {"type": "IAMUser", "userName": "mallory"}, "sourceIPAddress": "203.0.113.9"}
+{"eventTime": "2026-01-12T08:06:30Z", "eventName": "ListUsers", "userIdentity": {"type": "IAMUser", "userName": "mallory"}, "sourceIPAddress": "203.0.113.9"}
+{"eventTime": "2026-01-12T08:07:00Z", "eventName": "StopLogging", "userIdentity": {"type": "Root"}, "sourceIPAddress": "203.0.113.9"}
+{"eventTime": "2026-01-12T08:07:30Z", "eventName": "DeleteTrail", "userIdentity": {"type": "IAMUser", "userName": "mallory"}, "sourceIPAddress": "203.0.113.9"}
+{"eventTime": "2026-01-12T08:08:00Z", "eventName": "GetObject", "userIdentity": {"type": "IAMUser", "userName": "bob"}, "sourceIPAddress": "192.0.2.77"}
+{"eventTime": "2026-01-12T08:08:30Z", "eventName": "PutUserPolicy", "userIdentity": {"type": "IAMUser", "userName": "alice"}, "sourceIPAddress": "192.0.2.10"}

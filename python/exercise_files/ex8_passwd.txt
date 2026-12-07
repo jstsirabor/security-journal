@@ -1,0 +1,15 @@
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/bin/bash
+sshd:x:110:65534::/run/sshd:/usr/sbin/nologin
+# local accounts below
+alice:x:1000:1000:Alice:/home/alice:/bin/bash
+bob:x:1001:1001:Bob:/home/bob:/bin/bash
+backup:x:0:0:backup:/var/backups:/bin/bash
+guest:x:1002:1002:Guest:/home/guest:/bin/sh
+deploy:x:1003:1003:Deploy:/home/deploy:/bin/bash
+svc_app:x:1004:1004::/opt/app:/bin/false
+test:x:1001:1005:Test:/home/test:/bin/bash
+ghost:x:1006:1006:Ghost:/home/ghost:/bin/bash
+broken:line:only

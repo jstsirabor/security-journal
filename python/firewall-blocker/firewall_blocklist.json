@@ -1,0 +1,13 @@
+{
+    "action": "BLOCK",
+    "blocked_ips": [
+        {
+            "ip": "203.0.113.5",
+            "failed_attempts": 4,
+            "targeted_users": [
+                "root",
+                "admin"
+            ]
+        }
+    ]
+}
