@@ -38,7 +38,6 @@ with open("auth.log", "r") as log:
     for line in log:
         match = re.search(r"Failed password for (\w+) from (\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})", line)
         if match:
-            username = match.group(1)
             ip = match.group(2)
             attacker_counts[ip] = attacker_counts.get(ip, 0)+1
 print(attacker_counts)
