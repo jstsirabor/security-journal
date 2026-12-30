@@ -1,11 +1,3 @@
-**Final Day 6 Grade: 5/5 (100/100)** ✅
-All cleanup items are done, and the rerun output matches the hand count exactly. **Month 4, Week 2 is complete.**
-
-Here is the full saveable summary of Week 2.
-
----
-
-# Month 4 — Week 2 Summary: HTTP Requests & Security Headers
 
 ## Daily Roadmap Scope
 - **Day 1:** `pip install requests`, basic GET, `.status_code`
@@ -282,5 +274,3 @@ if __name__ == "__main__":
 {'X-Content-Type-Options': 'MISSING', 'X-Frame-Options': 'MISSING', 'Strict-Transport-Security': 'MISSING', 'Content-Security-Policy': 'MISSING'}
 {'error': 'MissingSchema'}
 ```
-
-**Week 2 status: Complete.** Week 3 (`argparse` and `subprocess`) is parked until you say ready.
