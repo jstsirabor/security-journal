@@ -6,6 +6,7 @@ if  __name__ == "__main__":
     parser.add_argument("port")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--timeout", type=int, default=5)
+    parser.add_argument("--mode", choices=["fast", "full"], default="fast")
 
     args = parser.parse_args()
     print(args.target)
@@ -16,3 +17,4 @@ if  __name__ == "__main__":
     print(args.timeout)
     if args.timeout > 3:
         print("Timeout is greater than 3 seconds")
+    print(args.mode)
